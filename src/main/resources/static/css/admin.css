@@ -1,0 +1,60 @@
+.admin-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+}
+
+.modal-wide {
+    max-width: 680px;
+}
+
+.option-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 0.55rem;
+}
+
+.option-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.option-row input[type="radio"] {
+    width: auto;
+}
+
+.picker-list {
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem;
+}
+
+.picker-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.45rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.picker-item:last-child {
+    border-bottom: none;
+}
+
+.picker-item input[type="checkbox"] {
+    width: auto;
+    margin-top: 0.25rem;
+}
+
+@media (max-width: 860px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+}

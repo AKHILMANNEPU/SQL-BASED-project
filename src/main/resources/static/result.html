@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Result — PlacementPrep</title>
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 id="result-title">Test Result</h1>
+            <p id="result-subtitle" class="subtitle"></p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <a id="view-lb-link" href="/leaderboard.html" class="btn btn-secondary">Test Leaderboard</a>
+            <a href="/tests.html" class="btn btn-primary">Browse More Tests</a>
+        </div>
+    </div>
+
+    <div id="result-alert" class="alert hidden"></div>
+
+    <section class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="card stat-card">
+            <div class="stat-label">Score</div>
+            <div class="stat-value" id="res-score">-</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Accuracy</div>
+            <div class="stat-value" id="res-accuracy">-</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Correct / Wrong / Skipped</div>
+            <div class="stat-value" id="res-breakdown" style="font-size: 1.35rem;">-</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Time Taken</div>
+            <div class="stat-value" id="res-time">-</div>
+        </div>
+    </section>
+
+    <section>
+        <h2 style="font-size: 1.2rem; margin-bottom: 0.9rem;">Question-by-Question Review</h2>
+        <div id="review-list"></div>
+    </section>
+</main>
+
+<script type="module" src="/js/result.js"></script>
+</body>
+</html>

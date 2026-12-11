@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Question Bank — PlacementPrep</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Question Bank</h1>
+            <p class="subtitle">Manage topics, add 4-option MCQs, or bulk import via CSV.</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="open-topic-modal-btn" class="btn btn-secondary">+ Add Topic</button>
+            <button type="button" id="open-csv-modal-btn" class="btn btn-secondary">Import CSV</button>
+            <button type="button" id="open-q-modal-btn" class="btn btn-primary">+ New Question</button>
+        </div>
+    </div>
+
+    <div class="card filter-bar">
+        <div class="form-group">
+            <label for="q-filter-category">Category</label>
+            <select id="q-filter-category">
+                <option value="">All Categories</option>
+                <option value="APTITUDE">Aptitude</option>
+                <option value="REASONING">Reasoning</option>
+                <option value="VERBAL">Verbal</option>
+                <option value="TECHNICAL">Technical</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="q-filter-topic">Topic</label>
+            <select id="q-filter-topic">
+                <option value="">All Topics</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="q-filter-difficulty">Difficulty</label>
+            <select id="q-filter-difficulty">
+                <option value="">All Difficulties</option>
+                <option value="EASY">Easy</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HARD">Hard</option>
+            </select>
+        </div>
+        <button type="button" id="q-apply-filter-btn" class="btn btn-primary">Filter</button>
+    </div>
+
+    <div id="admin-q-alert" class="alert hidden"></div>
+
+    <div class="card table-wrap">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Topic</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+                <th>Question</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="questions-tbody"></tbody>
+        </table>
+    </div>
+</main>
+
+<!-- Create / Edit Question Modal -->
+<div id="question-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+        <h2 id="q-modal-title" style="margin-top: 0;">New Question</h2>
+        <div id="q-modal-alert" class="alert hidden"></div>
+        <form id="question-form">
+            <input type="hidden" id="q-id">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="q-topic">Topic</label>
+                    <select id="q-topic" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="q-difficulty">Difficulty</label>
+                    <select id="q-difficulty" required>
+                        <option value="EASY">EASY</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HARD">HARD</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="q-text">Question Text</label>
+                <textarea id="q-text" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Options (select the single correct answer)</label>
+                <div class="option-row">
+                    <input type="text" id="opt-0" required placeholder="Option A">
+                    <label><input type="radio" name="correct-opt" value="0" checked> Correct</label>
+                </div>
+                <div class="option-row">
+                    <input type="text" id="opt-1" required placeholder="Option B">
+                    <label><input type="radio" name="correct-opt" value="1"> Correct</label>
+                </div>
+                <div class="option-row">
+                    <input type="text" id="opt-2" required placeholder="Option C">
+                    <label><input type="radio" name="correct-opt" value="2"> Correct</label>
+                </div>
+                <div class="option-row">
+                    <input type="text" id="opt-3" required placeholder="Option D">
+                    <label><input type="radio" name="correct-opt" value="3"> Correct</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="q-explanation">Explanation (optional)</label>
+                <textarea id="q-explanation" rows="2"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+                <button type="button" id="close-q-modal-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Question</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Add Topic Modal -->
+<div id="topic-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <h2 style="margin-top: 0;">Add Topic</h2>
+        <div id="topic-modal-alert" class="alert hidden"></div>
+        <form id="topic-form">
+            <div class="form-group">
+                <label for="topic-name">Topic Name</label>
+                <input type="text" id="topic-name" required maxlength="100" placeholder="e.g. Dynamic Programming">
+            </div>
+            <div class="form-group">
+                <label for="topic-category">Category</label>
+                <select id="topic-category" required>
+                    <option value="APTITUDE">APTITUDE</option>
+                    <option value="REASONING">REASONING</option>
+                    <option value="VERBAL">VERBAL</option>
+                    <option value="TECHNICAL">TECHNICAL</option>
+                </select>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+                <button type="button" id="close-topic-modal-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Topic</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- CSV Import Modal -->
+<div id="csv-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <h2 style="margin-top: 0;">Import Questions from CSV</h2>
+        <p class="subtitle" style="font-size: 0.85rem;">
+            Header: <code>topic,category,difficulty,question,option_a,option_b,option_c,option_d,correct,explanation</code>
+        </p>
+        <div id="csv-modal-alert" class="alert hidden"></div>
+        <form id="csv-form">
+            <div class="form-group">
+                <label for="csv-file">CSV File</label>
+                <input type="file" id="csv-file" accept=".csv,text/csv" required>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 0.6rem;">
+                <button type="button" id="close-csv-modal-btn" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-primary">Upload CSV</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="/js/admin-questions.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Tests — PlacementPrep</title>
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Published Practice Tests</h1>
+            <p class="subtitle">Filter by category or difficulty and start a timed test.</p>
+        </div>
+    </div>
+
+    <div class="card filter-bar">
+        <div class="form-group">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+                <option value="">All Categories</option>
+                <option value="APTITUDE">Aptitude</option>
+                <option value="REASONING">Reasoning</option>
+                <option value="VERBAL">Verbal</option>
+                <option value="TECHNICAL">Technical</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="filter-difficulty">Difficulty</label>
+            <select id="filter-difficulty">
+                <option value="">All Difficulties</option>
+                <option value="EASY">Easy</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HARD">Hard</option>
+            </select>
+        </div>
+        <button type="button" id="apply-filters-btn" class="btn btn-primary">Apply</button>
+    </div>
+
+    <div id="tests-alert" class="alert hidden"></div>
+    <div id="tests-grid" class="grid-3"></div>
+
+    <div class="pagination">
+        <button type="button" id="prev-page-btn" class="btn btn-secondary btn-sm">Previous</button>
+        <span id="page-indicator" class="subtitle">Page 1</span>
+        <button type="button" id="next-page-btn" class="btn btn-secondary btn-sm">Next</button>
+    </div>
+</main>
+
+<script type="module" src="/js/tests.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Prep Test Platform — Sign In</title>
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+<main class="auth-shell">
+    <section>
+        <div class="brand" style="font-size: 1.5rem; margin-bottom: 1rem;">
+            PlacementPrep <span class="brand-badge">JAVA + MYSQL</span>
+        </div>
+        <h1 style="font-size: 2rem; margin: 0 0 0.75rem;">Master Aptitude, Reasoning &amp; Technical Tests</h1>
+        <p class="subtitle" style="font-size: 1.05rem; margin-bottom: 1.25rem;">
+            Practice timed placement exams with server-enforced timers, instant auto-grading, topic-level weakness detection, and peer leaderboards.
+        </p>
+        <ul class="hero-list">
+            <li>Timed MCQ tests across Aptitude, Reasoning, Verbal, and Technical topics</li>
+            <li>Question palette with Mark for Review and automatic submit at 0:00</li>
+            <li>Weakest-3 topic breakdown and score trend analytics</li>
+            <li>Per-test and overall leaderboards ranked by score and speed</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <div class="tabs">
+            <button type="button" class="tab-btn active" id="tab-login">Sign In</button>
+            <button type="button" class="tab-btn" id="tab-register">Create Student Account</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" required placeholder="student@example.com">
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            <p class="subtitle" style="margin-top: 0.9rem; font-size: 0.84rem;">
+                Demo Admin: <code>admin@prep.com</code> / <code>admin123</code>
+            </p>
+        </form>
+
+        <form id="register-form" class="hidden">
+            <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required maxlength="100" placeholder="Akhil Kumar">
+            </div>
+            <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" required maxlength="150" placeholder="akhil@example.com">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">Password (min 8 characters)</label>
+                <input type="password" id="reg-password" required minlength="8" placeholder="At least 8 characters">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+        </form>
+    </section>
+</main>
+<script type="module" src="/js/index.js"></script>
+</body>
+</html>

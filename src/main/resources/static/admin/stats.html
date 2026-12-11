@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Test Statistics — PlacementPrep</title>
+    <link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+<nav id="navbar" class="navbar"></nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1>Test Results &amp; Hardest Questions</h1>
+            <p class="subtitle">Inspect attempt volume, average scores, and the lowest-accuracy questions per test.</p>
+        </div>
+    </div>
+
+    <div class="card filter-bar">
+        <div class="form-group" style="min-width: 280px;">
+            <label for="stats-test-select">Select Test</label>
+            <select id="stats-test-select"></select>
+        </div>
+    </div>
+
+    <div id="stats-alert" class="alert hidden"></div>
+
+    <section class="grid-4" style="margin-bottom: 1.5rem;">
+        <div class="card stat-card">
+            <div class="stat-label">Submitted Attempts</div>
+            <div class="stat-value" id="st-attempts">0</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Average Score</div>
+            <div class="stat-value" id="st-avg">0</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Highest Score</div>
+            <div class="stat-value" id="st-max">0</div>
+        </div>
+        <div class="card stat-card">
+            <div class="stat-label">Avg Time Taken</div>
+            <div class="stat-value" id="st-time">0m 00s</div>
+        </div>
+    </section>
+
+    <section class="card table-wrap">
+        <h2 style="margin-top: 0; font-size: 1.15rem;">Hardest Questions (Lowest Accuracy First)</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Topic</th>
+                <th>Question</th>
+                <th>Answered</th>
+                <th>Correct</th>
+                <th>Accuracy</th>
+            </tr>
+            </thead>
+            <tbody id="hardest-tbody"></tbody>
+        </table>
+    </section>
+</main>
+
+<script type="module" src="/js/admin-stats.js"></script>
+</body>
+</html>

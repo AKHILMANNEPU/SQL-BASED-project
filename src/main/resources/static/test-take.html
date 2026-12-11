@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam In Progress — PlacementPrep</title>
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/exam.css">
+</head>
+<body>
+<header class="exam-header">
+    <div class="exam-header-inner">
+        <div>
+            <strong id="exam-title">Loading test...</strong>
+            <div id="exam-marking" class="subtitle" style="font-size: 0.82rem;"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div id="timer-display" class="timer-pill">--:--</div>
+            <button type="button" id="open-submit-btn" class="btn btn-success btn-sm">Submit Test</button>
+        </div>
+    </div>
+</header>
+
+<main class="exam-layout">
+    <section class="card">
+        <div id="exam-alert" class="alert hidden"></div>
+        <div class="question-meta">
+            <span id="q-counter" class="badge badge-primary">Question 1</span>
+            <div style="display: flex; gap: 0.4rem;">
+                <span id="q-topic" class="badge"></span>
+                <span id="q-difficulty" class="badge"></span>
+            </div>
+        </div>
+
+        <div id="q-text" class="question-text"></div>
+        <div id="options-container" class="options-list"></div>
+
+        <div class="exam-actions">
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" id="mark-review-btn" class="btn btn-secondary btn-sm">Mark for Review</button>
+                <button type="button" id="clear-answer-btn" class="btn btn-secondary btn-sm">Clear Response</button>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="button" id="prev-q-btn" class="btn btn-secondary">Previous</button>
+                <button type="button" id="next-q-btn" class="btn btn-primary">Save &amp; Next</button>
+            </div>
+        </div>
+    </section>
+
+    <aside class="card">
+        <h2 style="margin: 0; font-size: 1.05rem;">Question Palette</h2>
+        <div id="palette-grid" class="palette-grid"></div>
+        <div class="palette-legend">
+            <span><span class="legend-dot" style="background: var(--success);"></span>Answered</span>
+            <span><span class="legend-dot" style="background: var(--purple);"></span>Review</span>
+            <span><span class="legend-dot" style="background: var(--border);"></span>Not Visited</span>
+        </div>
+    </aside>
+</main>
+
+<div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <h2 style="margin-top: 0;">Submit Test?</h2>
+        <p id="submit-summary" class="subtitle"></p>
+        <div style="display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.25rem;">
+            <button type="button" id="cancel-submit-btn" class="btn btn-secondary">Keep Reviewing</button>
+            <button type="button" id="confirm-submit-btn" class="btn btn-success">Confirm Submit</button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="/js/test-take.js"></script>
+</body>
+</html>
